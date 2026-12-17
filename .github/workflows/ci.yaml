@@ -18,11 +18,11 @@ jobs:
           echo "SHORT_SHA=$(echo ${GITHUB_SHA} | cut -c1-7)" >> $GITHUB_ENV
       - name: Build Docker Image
         run: |
-          docker build -t hasan467/devops_Pipeline:${{ env.SHORT_SHA }} .
+          docker build -t hasan467/devops_pipeline:${{ env.SHORT_SHA }} .
       - name: Login to Dockerhub
         run: |
           echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
       - name: Push to Dockerhub
         run: |
-          docker push hasan467/devops_Pipeline:${{ env.SHORT_SHA }}
+          docker push hasan467/devops_pipeline:${{ env.SHORT_SHA }}
 
