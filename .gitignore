@@ -1,7 +1,19 @@
+
+# Terraform
 .terraform/
 *.tfstate
 *.tfstate*
+
+# NixOS
 flake.nix
 flake.lock
 default.nix
+
+# Environment
 .envrc
+.env
+.env.*
+
+# Other
+__pycache__/
+*.pyc
