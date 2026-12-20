@@ -1,6 +1,6 @@
 image:
   repository: hasan467/devops_pipeline
-  tag: 321cf66
+  tag: 74f9c2e
   pullPolicy: IfNotPresent
 service: 
   type: ClusterIP
