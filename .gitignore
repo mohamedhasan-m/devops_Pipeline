@@ -4,10 +4,7 @@
 *.tfstate
 *.tfstate*
 
-# NixOS
-flake.nix
-flake.lock
-default.nix
+
 
 # Environment
 .envrc
@@ -17,3 +14,9 @@ default.nix
 # Other
 __pycache__/
 *.pyc
+
+# Nix / direnv generated files
+.direnv/
+
+
+.direnv/
