@@ -5,9 +5,9 @@ metadata:
   labels:
     {{- include "devops-pipeline-time-printer.labels" . | nindent 4 }}
 spec:
-  {{- $autoscaling := .Values.autoscaling | default (dict) -}}
-  {{- if not $autoscaling.enabled -}}
-  replicas: {{ .Values.replicaCount }}
+  {{- $autoscaling := .Values.autoscaling | default (dict) }}
+  {{- if not $autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount | default 1 }}
   {{- end }}
   selector:
     matchLabels:
