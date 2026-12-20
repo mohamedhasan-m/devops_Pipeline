@@ -1,4 +1,5 @@
-{{- if .Values.httpRoute.enabled -}}
+{{- $httpRoute := .Values.httpRoute | default (dict) -}}
+{{- if $httpRoute.enabled -}}
 {{- $fullName := include "devops-pipeline-time-printer.fullname" . -}}
 {{- $svcPort := .Values.service.port -}}
 apiVersion: gateway.networking.k8s.io/v1
@@ -7,29 +8,29 @@ metadata:
   name: {{ $fullName }}
   labels:
     {{- include "devops-pipeline-time-printer.labels" . | nindent 4 }}
-  {{- with .Values.httpRoute.annotations }}
+  {{- with $httpRoute.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
   {{- end }}
 spec:
+  {{- with $httpRoute.parentRefs }}
   parentRefs:
-    {{- with .Values.httpRoute.parentRefs }}
-      {{- toYaml . | nindent 4 }}
-    {{- end }}
-  {{- with .Values.httpRoute.hostnames }}
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with $httpRoute.hostnames }}
   hostnames:
     {{- toYaml . | nindent 4 }}
   {{- end }}
   rules:
-    {{- range .Values.httpRoute.rules }}
-    {{- with .matches }}
-    - matches:
-      {{- toYaml . | nindent 8 }}
-    {{- end }}
-    {{- with .filters }}
+    {{- range $httpRoute.rules }}
+    - {{- with .matches }}
+      matches:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .filters }}
       filters:
-      {{- toYaml . | nindent 8 }}
-    {{- end }}
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       backendRefs:
         - name: {{ $fullName }}
           port: {{ $svcPort }}

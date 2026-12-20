@@ -11,3 +11,5 @@ serviceAccount:
   enabled: false
 autoscalling: 
   enabled: false  
+httpRoute:
+  enabled: false
