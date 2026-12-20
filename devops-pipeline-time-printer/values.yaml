@@ -1,6 +1,6 @@
 image:
   repository: hasan467/devops_pipeline
-  tag: latest
+  tag: d520af7
   pullPolicy: IfNotPresent
 service: 
   type: ClusterIP
