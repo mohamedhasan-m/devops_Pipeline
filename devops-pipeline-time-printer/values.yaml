@@ -1,0 +1,13 @@
+image:
+  repository: hasan467/devops_pipeline
+  tag: latest
+  pullPolicy: IfNotPresent
+service: 
+  type: ClusterIP
+  port: 8080
+ingress: 
+  enabled: false
+serviceAccount: 
+  enabled: false
+autoscalling: 
+  enabled: false  

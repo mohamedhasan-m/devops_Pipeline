@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: devops_pipeline
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL : "https://github.com/mohamedhasan-m/devops_Pipeline.git"
+    targetRevision: HEAD
+    path: devops-pipeline-time-printer
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

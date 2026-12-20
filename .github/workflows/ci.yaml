@@ -25,4 +25,13 @@ jobs:
       - name: Push to Dockerhub
         run: |
           docker push hasan467/devops_pipeline:${{ env.SHORT_SHA }}
-
+      - name: Congure Git Author
+        run: |
+          git config --local user.email "mohamedhasan8403@gmail.com"
+          git config --local user.name "mohamedhasan-m"
+      - name: Update Helm Chart with new image tag
+        run: |
+          sed -i "s/tag:.*/tag: ${{ env.SHORT_SHA }}/" ./devops-pipeline-time-printer/values.yaml
+          git add ./devops-pipeline-time-printer/values.yaml
+          git commit -m "Updated image tag to ${{ env.SHORT_SHA }}"
+          git push
